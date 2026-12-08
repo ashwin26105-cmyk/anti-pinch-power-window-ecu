@@ -1,0 +1,22 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: WINDOW_ECU
+
+BO_ 512 WINDOW_STATUS: 4 WINDOW_ECU
+ SG_ State : 0|8@1+ (1,0) [0|5] "" Vector__XXX
+ SG_ FaultLatched : 8|8@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ MotorCurrent : 16|16@1+ (1,0) [0|65535] "mA" Vector__XXX
+
+BO_ 513 WINDOW_FAULT: 3 WINDOW_ECU
+ SG_ FaultCode : 0|8@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PeakCurrent : 8|16@1+ (1,0) [0|65535] "mA" Vector__XXX
+
+CM_ BO_ 512 "Sent every 100 ms";
+CM_ BO_ 513 "Sent once per fault event";
+
+VAL_ 512 State 0 "IDLE" 1 "UP" 2 "DOWN" 3 "BRAKE" 4 "REVERSE" 5 "FAULT" ;
+VAL_ 513 FaultCode 0 "NONE" 1 "PINCH" 2 "OVERCURRENT" 3 "TIMEOUT" ;
